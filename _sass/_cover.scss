@@ -529,18 +529,27 @@ $tinted-sections: "#about, #bio, #publications, #teaching, #advocacy";
 }
 
 // "Update" callout inside the speech bubble (e.g., a grant announcement).
+// Color presets for `about_update` items in _pages/about.md:
+// name: (accent for border/tag/link, background tint, link hover).
+// Each accent passes WCAG AA (4.5:1) on its tint and under white tag text.
+$about-update-colors: (
+  "blue":   (#2f5f8f, #eef4fb, #1e4165),
+  "green":  (#2e7d4f, #edf7ef, #1d5535),
+  "orange": (#a4520f, #fdf3e9, #73390a),
+  "purple": (#6b3fa0, #f4effa, #4a2b70),
+  "red":    (#b02a37, #fcefef, #7d1d27)
+);
+
 .about-bubble__update {
   margin: 1.5rem 0 0; // extra space above, separating it from the lab line
   padding: 0.6rem 0.85rem;
-  background: #eef4fb;              // light blue tint
-  border-left: 3px solid #2f5f8f;  // accent, matching the bubble's links
+  border-left: 3px solid;
   border-radius: 6px;
 }
 .about-bubble__update-tag {
   display: inline-block;
   margin-right: 0.45rem;
   padding: 0.08rem 0.5rem;
-  background: #2f5f8f;
   font-size: 0.7em;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -553,18 +562,22 @@ $tinted-sections: "#about, #bio, #publications, #teaching, #advocacy";
 // The tag text must beat the bubble's dark-text override.
 #about .about-bubble .about-bubble__update-tag { color: #fff; }
 
-// Green variant (e.g., hiring announcements).
-.about-bubble__update--green {
-  background: #edf7ef;
-  border-left-color: #2e7d4f;
+@each $name, $c in $about-update-colors {
+  $accent: nth($c, 1);
+  $tint: nth($c, 2);
+  $hover: nth($c, 3);
 
-  .about-bubble__update-tag { background: #2e7d4f; }
-}
-#about .about-bubble .about-bubble__update--green a {
-  color: #2e7d4f;
+  // The link rule needs #about to beat the bubble's link color.
+  #about .about-bubble .about-bubble__update--#{$name} {
+    background: $tint;
+    border-left-color: $accent;
 
-  &:hover,
-  &:focus { color: #1d5535; }
+    .about-bubble__update-tag { background: $accent; }
+
+    a { color: $accent; }
+    a:hover,
+    a:focus { color: $hover; }
+  }
 }
 
 // Stacked (narrow): photo on top, bubble below (full width) — flip the tail up.

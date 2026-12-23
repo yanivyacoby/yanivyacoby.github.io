@@ -8,7 +8,8 @@ hide_nav: true
 full_bleed: true
 greeting: Hey, I'm Yaniv.
 # About speech-bubble "Update" notes, one box per list item (leave empty to hide). Markdown allowed (e.g. **bold**, [links](url)).
-# An item can be a plain string (blue box) or {text, color} where color is "green".
+# An item can be a plain string (blue box) or {text, color}; colors: blue, green, orange, purple, red
+# (presets live in $about-update-colors in _sass/_cover.scss).
 about_update:
   - "I was recently awarded an [**NIH R01 grant**](https://reporter.nih.gov/search/Qv-MXpa_fE67ht1SxfKVOw/project-details/11291684) to support this work."
   - color: green
