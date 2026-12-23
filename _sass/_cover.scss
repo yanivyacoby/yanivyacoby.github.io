@@ -548,8 +548,24 @@ $tinted-sections: "#about, #bio, #publications, #teaching, #advocacy";
   border-radius: 999px;
   vertical-align: middle;
 }
+// Stacked updates sit closer together than the first one does to the lab line.
+.about-bubble__update + .about-bubble__update { margin-top: 0.6rem; }
 // The tag text must beat the bubble's dark-text override.
 #about .about-bubble .about-bubble__update-tag { color: #fff; }
+
+// Green variant (e.g., hiring announcements).
+.about-bubble__update--green {
+  background: #edf7ef;
+  border-left-color: #2e7d4f;
+
+  .about-bubble__update-tag { background: #2e7d4f; }
+}
+#about .about-bubble .about-bubble__update--green a {
+  color: #2e7d4f;
+
+  &:hover,
+  &:focus { color: #1d5535; }
+}
 
 // Stacked (narrow): photo on top, bubble below (full width) — flip the tail up.
 @media (max-width: 640px) {

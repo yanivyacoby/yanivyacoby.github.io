@@ -41,9 +41,10 @@ layout: default
           </div>
           <div class="about-bubble">
             {{ content }}
-            {%- if page.about_update %}
-            <p class="about-bubble__update"><span class="about-bubble__update-tag">Update</span> {{ page.about_update | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-            {%- endif %}
+            {%- for update in page.about_update %}
+            {%- assign update_text = update.text | default: update %}
+            <p class="about-bubble__update{% if update.color %} about-bubble__update--{{ update.color }}{% endif %}"><span class="about-bubble__update-tag">Update</span> {{ update_text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+            {%- endfor %}
           </div>
         </div>
 
